@@ -1,0 +1,17 @@
+[2.681s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/build --no-deps symlink_data
+[3.518s] running develop
+[3.906s] running egg_info
+[3.945s] writing mecanum_bot_web.egg-info/PKG-INFO
+[3.946s] writing dependency_links to mecanum_bot_web.egg-info/dependency_links.txt
+[3.947s] writing entry points to mecanum_bot_web.egg-info/entry_points.txt
+[3.948s] writing requirements to mecanum_bot_web.egg-info/requires.txt
+[3.949s] writing top-level names to mecanum_bot_web.egg-info/top_level.txt
+[4.014s] reading manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+[4.027s] writing manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+[4.088s] running build_ext
+[4.088s] Creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages/mecanum-bot-web.egg-link (link to .)
+[4.089s] Installing web_server script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/mecanum_bot_web
+[4.092s] 
+[4.092s] Installed /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web
+[4.092s] running symlink_data
+[4.349s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/build --no-deps symlink_data

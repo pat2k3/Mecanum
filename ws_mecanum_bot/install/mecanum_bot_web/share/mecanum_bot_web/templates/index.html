@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mecanum Tracking</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f0f2f5; margin: 0; }
+    
+    /* Thanh tiêu đề chứa Logo - H1 - QR */
+    .header { 
+        display: flex; 
+        align-items: center; 
+        justify-content: space-between; /* Đẩy 2 ảnh ra 2 bên, H1 ở giữa */
+        padding: 10px 50px; 
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .logo, .qr-code { 
+        height: 100px; /* Chỉnh độ cao cho cả logo và QR */
+        width: auto;
+        object-fit: contain;
+    }
+
+    h1 { 
+        flex-grow: 1; /* Cho phép tiêu đề chiếm không gian ở giữa */
+        font-size: 24px;
+        color: #1a73e8;
+        margin: 0;
+    }
+
+    #container { 
+        width: 90%; 
+        max-width: 1000px;
+        margin: auto; 
+        background: white; 
+        padding: 20px; 
+        border-radius: 15px; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <img src="/static/logo.png" class="logo" alt="My Logo">
+        <h1>RC_Bach_Khoa</h1>
+        <img src="/static/qr.png" class="qr-code" alt="QR Code">
+    </div>
+
+    <div id="container">
+        <canvas id="robotChart"></canvas>
+    </div>
+
+    <script>
+        // Khởi tạo hình ảnh chiếc xe
+        const carImage = new Image();
+        carImage.src = '/static/car.png';
+        carImage.width = 40;
+        carImage.height = 40;
+
+        const ctx = document.getElementById('robotChart').getContext('2d');
+        const pathData = [];
+
+        const chart = new Chart(ctx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Lộ trình di chuyển',
+                    data: pathData,
+                    showLine: true,
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    pointStyle: (context) => {
+                        // Chỉ vẽ hình cái xe ở điểm cuối cùng (vị trí hiện tại)
+                        const index = context.dataIndex;
+                        const count = context.dataset.data.length;
+                        return index === count - 1 ? carImage : 'circle';
+                    },
+                    pointRadius: (context) => {
+                        const index = context.dataIndex;
+                        const count = context.dataset.data.length;
+                        return index === count - 1 ? 20 : 2; // Xe to, các chấm cũ nhỏ
+                    }
+                }]
+            },
+            options: {
+                scales: {
+                    x: { type: 'linear', position: 'bottom', title: {display: true, text: 'X (mét)'} },
+                    y: { title: {display: true, text: 'Y (mét)'} }
+                }
+            }
+        });
+
+        const socket = io();
+        socket.on('update_map', (data) => {
+            pathData.push({x: data.x, y: data.y});
+            // Giới hạn số điểm để không lag (ví dụ giữ 500 điểm gần nhất)
+            if (pathData.length > 500) pathData.shift(); 
+            chart.update('none');
+        });
+    </script>
+</body>
+</html>

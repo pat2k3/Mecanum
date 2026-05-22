@@ -1,0 +1,63 @@
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: false
+
+    frequency: 30.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+
+    # EKF publish TF odom -> base_link
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    transform_time_offset: 0.0
+    transform_timeout: 0.2
+
+    print_diagnostics: true
+    debug: false
+
+    # Encoder odometry from mecanum_bot_controller
+    odom0: /wheel/odometry
+    odom0_queue_size: 10
+    odom0_nodelay: false
+    odom0_differential: false
+    odom0_relative: false
+
+    # Config order:
+    # x, y, z,
+    # roll, pitch, yaw,
+    # vx, vy, vz,
+    # vroll, vpitch, vyaw,
+    # ax, ay, az
+    #
+    # Dùng vx/vy từ wheel odometry.
+    # Không dùng yaw pose từ wheel odometry ở giai đoạn đầu.
+    odom0_config: [
+      false, false, false,
+      false, false, false,
+      true,  true,  false,
+      false, false, false,
+      false, false, false
+    ]
+
+    # MPU6050 IMU
+    imu0: /imu/data
+    imu0_queue_size: 20
+    imu0_nodelay: false
+    imu0_differential: false
+    imu0_relative: false
+    imu0_remove_gravitational_acceleration: true
+
+    # MPU6050 không có yaw tuyệt đối.
+    # Chỉ dùng gyro_z để cải thiện quay.
+    imu0_config: [
+      false, false, false,
+      false, false, false,
+      false, false, false,
+      false, false, true,
+      false, false, false
+    ]

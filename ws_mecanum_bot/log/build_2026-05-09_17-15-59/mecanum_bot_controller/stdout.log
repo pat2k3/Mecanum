@@ -1,0 +1,35 @@
+running develop
+Removing /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum-bot-controller.egg-link (link to .)
+running egg_info
+writing ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/PKG-INFO
+writing dependency_links to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/dependency_links.txt
+writing entry points to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/entry_points.txt
+writing requirements to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/requires.txt
+writing top-level names to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/top_level.txt
+reading manifest file '../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/SOURCES.txt'
+writing manifest file '../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build
+creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib
+creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+copying mecanum_bot_controller/mecanum_bot_controller.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+copying mecanum_bot_controller/robot.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+copying mecanum_bot_controller/__init__.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+running install
+running install_lib
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller/mecanum_bot_controller.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller/robot.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller/__init__.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller/mecanum_bot_controller.py to mecanum_bot_controller.cpython-312.pyc
+byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller/robot.py to robot.cpython-312.pyc
+byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller/__init__.py to __init__.cpython-312.pyc
+running install_data
+copying resource/mecanum_bot_controller -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/ament_index/resource_index/packages
+copying package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/mecanum_bot_controller
+running install_egg_info
+Copying ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller-0.0.0-py3.12.egg-info
+running install_scripts
+Installing mecanum_bot_controller script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/mecanum_bot_controller
+writing list of installed files to '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/install.log'

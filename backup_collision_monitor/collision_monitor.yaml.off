@@ -1,0 +1,58 @@
+collision_monitor:
+  ros__parameters:
+    use_sim_time: false
+    enabled: true
+
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+
+    # Input from Nav2 velocity smoother
+    cmd_vel_in_topic: "/cmd_vel_smoothed"
+
+    # Output to robot controller
+    cmd_vel_out_topic: "/cmd_vel_safe"
+
+    state_topic: "/collision_monitor_state"
+
+    transform_tolerance: 0.5
+    source_timeout: 1.0
+    base_shift_correction: true
+    stop_pub_timeout: 2.0
+
+    # ROS 2 Jazzy: use normal geometry_msgs/Twist, not TwistStamped
+    enable_stamped_cmd_vel: false
+
+    # Safety zones in front of robot
+    polygons: ["FrontStop", "FrontSlow"]
+
+    FrontStop:
+      type: "polygon"
+      action_type: "stop"
+      min_points: 4
+      visualize: true
+      enabled: true
+      polygon_pub_topic: "/collision_monitor/front_stop_polygon"
+
+      # x forward, y left/right.
+      # Stop zone: object within about 32 cm in front.
+      points: "[[0.32, 0.17], [0.32, -0.17], [0.04, -0.17], [0.04, 0.17]]"
+
+    FrontSlow:
+      type: "polygon"
+      action_type: "slowdown"
+      min_points: 4
+      slowdown_ratio: 0.35
+      visualize: true
+      enabled: true
+      polygon_pub_topic: "/collision_monitor/front_slow_polygon"
+
+      # Slow zone: object within about 65 cm in front.
+      points: "[[0.65, 0.24], [0.65, -0.24], [0.04, -0.24], [0.04, 0.24]]"
+
+    observation_sources: ["scan"]
+
+    scan:
+      type: "scan"
+      topic: "/scan"
+      enabled: true
+      source_timeout: 0.5

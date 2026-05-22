@@ -1,0 +1,36 @@
+[4.052s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build
+[4.623s] running develop
+[4.944s] Removing /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum-bot-imu.egg-link (link to .)
+[5.133s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build
+[5.134s] Invoking command in '/home/rcbk/ws_mecanum_bot/src/mecanum_bot_imu': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/mecanum_bot_imu build --build-base /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build install --record /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/install.log --single-version-externally-managed install_data --force
+[5.621s] running egg_info
+[5.655s] writing ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/PKG-INFO
+[5.656s] writing dependency_links to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/dependency_links.txt
+[5.659s] writing entry points to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/entry_points.txt
+[5.660s] writing requirements to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/requires.txt
+[5.660s] writing top-level names to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/top_level.txt
+[5.740s] reading manifest file '../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/SOURCES.txt'
+[5.740s] writing manifest file '../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/SOURCES.txt'
+[5.740s] running build
+[5.740s] running build_py
+[5.740s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build
+[5.740s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib
+[5.740s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu
+[5.740s] copying mecanum_bot_imu/mpu6050_node.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu
+[5.741s] copying mecanum_bot_imu/__init__.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu
+[5.741s] running install
+[5.749s] running install_lib
+[5.789s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu
+[5.789s] copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu/mpu6050_node.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu
+[5.797s] copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu/__init__.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu
+[5.797s] byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu/mpu6050_node.py to mpu6050_node.cpython-312.pyc
+[5.797s] byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu/__init__.py to __init__.cpython-312.pyc
+[5.798s] running install_data
+[5.798s] copying resource/mecanum_bot_imu -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/share/ament_index/resource_index/packages
+[5.798s] copying package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/share/mecanum_bot_imu
+[5.798s] running install_egg_info
+[5.832s] Copying ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu-0.0.1-py3.12.egg-info
+[5.834s] running install_scripts
+[6.062s] Installing mpu6050_node script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/mecanum_bot_imu
+[6.063s] writing list of installed files to '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/install.log'
+[6.235s] Invoked command in '/home/rcbk/ws_mecanum_bot/src/mecanum_bot_imu' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/mecanum_bot_imu build --build-base /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build install --record /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/install.log --single-version-externally-managed install_data --force

@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating mecanum_bot_controller.egg-info
+writing mecanum_bot_controller.egg-info/PKG-INFO
+writing dependency_links to mecanum_bot_controller.egg-info/dependency_links.txt
+writing entry points to mecanum_bot_controller.egg-info/entry_points.txt
+writing requirements to mecanum_bot_controller.egg-info/requires.txt
+writing top-level names to mecanum_bot_controller.egg-info/top_level.txt
+writing manifest file 'mecanum_bot_controller.egg-info/SOURCES.txt'
+reading manifest file 'mecanum_bot_controller.egg-info/SOURCES.txt'
+writing manifest file 'mecanum_bot_controller.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum-bot-controller.egg-link (link to .)
+Installing mecanum_bot_controller script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/mecanum_bot_controller
+
+Installed /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller
+running symlink_data
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/ament_index
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/ament_index/resource_index
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/ament_index/resource_index/packages
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/resource/mecanum_bot_controller -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/ament_index/resource_index/packages
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/mecanum_bot_controller

@@ -1,0 +1,19 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1778236604.334035443] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1778236604.334057017] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1778236604.343633738] [rosbag2_recorder]: Starting recording to '/home/rcbk/ws_mecanum_bot/imu_tests/bag_with_imu_straight'
+[INFO] [1778236604.346051738] [rosbag2_recorder]: Listening for topics...
+[INFO] [1778236604.346139295] [rosbag2_recorder]: Recording...
+[INFO] [1778236604.346117554] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1778236604.770399802] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1778236604.775775695] [rosbag2_recorder]: Subscribed to topic '/odometry/filtered'
+[INFO] [1778236604.777894470] [rosbag2_recorder]: Subscribed to topic '/wheel/odometry'
+[INFO] [1778236604.873039865] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1778236604.883232536] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1778236606.694681776] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1778236606.694792462] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1778236606.694818314] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1778236634.670666241] [rosbag2_recorder]: Pausing recording.
+[INFO] [1778236634.670761669] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1778236634.678002218] [rosbag2_recorder]: Recording stopped
+[INFO] [1778236634.684513830] [rosbag2_recorder]: Event publisher thread: Exited

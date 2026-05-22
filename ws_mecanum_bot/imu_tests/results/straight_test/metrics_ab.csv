@@ -1,0 +1,10 @@
+metric,No IMU - Straight,With IMU EKF - Straight
+name,No IMU - Straight,With IMU EKF - Straight
+duration_s,29.501555681228638,27.90147852897644
+samples,1365,838
+final_position_error_m,1.05217312508354,2.8146078649680857
+yaw_change_deg,-135.9804116206738,5.183325875516784
+expected_yaw_change_deg,0.0,0.0
+yaw_error_deg,135.9804116206738,5.183325875516784
+path_length_m,1.3468001866371437,2.818774678725349
+yaw_rate_std_deg_s,317.31678339311657,0.767139167684124

@@ -1,0 +1,9 @@
+source;share/mecanum_bot_web/hook/pythonpath.ps1
+source;share/mecanum_bot_web/hook/pythonpath.dsv
+source;share/mecanum_bot_web/hook/pythonpath.sh
+source;share/mecanum_bot_web/hook/ament_prefix_path.ps1
+source;share/mecanum_bot_web/hook/ament_prefix_path.dsv
+source;share/mecanum_bot_web/hook/ament_prefix_path.sh
+source;../../build/mecanum_bot_web/share/mecanum_bot_web/hook/pythonpath_develop.ps1
+source;../../build/mecanum_bot_web/share/mecanum_bot_web/hook/pythonpath_develop.dsv
+source;../../build/mecanum_bot_web/share/mecanum_bot_web/hook/pythonpath_develop.sh

@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: mecanum-bot-web
+Version: 0.0.0
+Summary: Web server for Mecanum bot tracking
+Maintainer: rcbk
+Maintainer-email: rcbk@todo.todo
+License: Apache-2.0

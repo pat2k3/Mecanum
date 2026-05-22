@@ -1,0 +1,17 @@
+package.xml
+setup.cfg
+setup.py
+mecanum_bot_web/__init__.py
+mecanum_bot_web/web_node.py
+mecanum_bot_web.egg-info/PKG-INFO
+mecanum_bot_web.egg-info/SOURCES.txt
+mecanum_bot_web.egg-info/dependency_links.txt
+mecanum_bot_web.egg-info/entry_points.txt
+mecanum_bot_web.egg-info/requires.txt
+mecanum_bot_web.egg-info/top_level.txt
+mecanum_bot_web.egg-info/zip-safe
+mecanum_bot_web/static/car.png
+mecanum_bot_web/static/logo.png
+mecanum_bot_web/static/qr.png
+mecanum_bot_web/templates/index.html
+resource/mecanum_bot_web

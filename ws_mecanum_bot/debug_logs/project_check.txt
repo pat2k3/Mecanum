@@ -1,0 +1,370 @@
+===== slam.launch.py =====
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, ExecuteProcess, TimerAction
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from ament_index_python.packages import get_package_share_directory
+import os
+
+
+def generate_launch_description():
+    serial_port = LaunchConfiguration('serial_port')
+    lidar_port = LaunchConfiguration('lidar_port')
+
+    bringup_share = get_package_share_directory('mecanum_bot_bringup')
+    rplidar_share = get_package_share_directory('rplidar_ros')
+    slam_share = get_package_share_directory('slam_toolbox')
+
+    slam_params = os.path.join(
+        bringup_share,
+        'config',
+        'slam_toolbox_online_async.yaml'
+    )
+
+    rviz_config = os.path.join(
+        bringup_share,
+        'rviz',
+        'slam_light.rviz'
+    )
+
+    # 1) Robot model + Mega controller
+    base_bringup = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(bringup_share, 'launch', 'base_bringup.launch.py')
+        ),
+        launch_arguments={
+            'serial_port': serial_port,
+            'baudrate': '115200',
+        }.items()
+    )
+
+    # 2) RPLidar
+    # This Jazzy rplidar_ros package provides rplidar.launch.py.
+    # Its default scan frame is "laser", so URDF already has:
+    # base_link -> laser_link -> laser
+    lidar_bringup = TimerAction(
+        period=4.0,
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    os.path.join(rplidar_share, 'launch', 'rplidar.launch.py')
+                ),
+                launch_arguments={
+                    'serial_port': lidar_port,
+                }.items()
+            )
+        ]
+    )
+
+    # 3) SLAM Toolbox
+    # Pass both possible parameter argument names for compatibility.
+    slam_bringup = TimerAction(
+        period=7.0,
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    os.path.join(slam_share, 'launch', 'online_async_launch.py')
+                ),
+                launch_arguments={
+                    'use_sim_time': 'false',
+                    'slam_params_file': slam_params,
+                    'params_file': slam_params,
+                    'autostart': 'true',
+                }.items()
+            )
+        ]
+    )
+
+    # 4) RViz
+    rviz_process = TimerAction(
+        period=10.0,
+        actions=[
+            ExecuteProcess(
+                cmd=[
+                    'bash',
+                    '-lc',
+                    f'LIBGL_ALWAYS_SOFTWARE=1 QT_X11_NO_MITSHM=1 rviz2 -d "{rviz_config}"'
+                ],
+                output='screen'
+            )
+        ]
+    )
+
+    return LaunchDescription([
+        DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
+        DeclareLaunchArgument('lidar_port', default_value='/dev/ttyUSB0'),
+
+        base_bringup,
+        lidar_bringup,
+        slam_bringup,
+        rviz_process,
+    ])
+
+===== base_bringup.launch.py =====
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+from ament_index_python.packages import get_package_share_directory
+import os
+
+
+def generate_launch_description():
+    serial_port = LaunchConfiguration('serial_port')
+    baudrate = LaunchConfiguration('baudrate')
+    cmd_vel_topic = LaunchConfiguration('cmd_vel_topic')
+    publish_tf = LaunchConfiguration('publish_tf')
+
+    pkg_desc = get_package_share_directory('mecanum_bot_description')
+    urdf_file = os.path.join(pkg_desc, 'urdf', 'mecanum_robot.urdf')
+
+    with open(urdf_file, 'r') as infp:
+        robot_description_content = infp.read()
+
+    robot_description = {
+        'robot_description': robot_description_content
+    }
+
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        output='screen',
+        parameters=[robot_description],
+    )
+
+    controller = Node(
+        package='mecanum_bot_controller',
+        executable='mecanum_bot_controller',
+        output='screen',
+        parameters=[{
+            'serial_port': serial_port,
+            'baudrate': baudrate,
+            'cmd_vel_topic': cmd_vel_topic,
+
+            # true  = mecanum_bot_controller publish TF odom -> base_link
+            # false = EKF publish TF odom -> base_link
+            'publish_tf': ParameterValue(publish_tf, value_type=bool),
+
+            'publish_joint_states': True,
+            'fast_mode': False,
+
+            'max_vx_mps': 0.180,
+            'max_vy_mps': 0.00,
+            'max_wz_radps': 0.90,
+            'cmd_vel_timeout_sec': 0.40,
+        }],
+    )
+
+    return LaunchDescription([
+        DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
+        DeclareLaunchArgument('baudrate', default_value='115200'),
+        DeclareLaunchArgument('cmd_vel_topic', default_value='/cmd_vel'),
+        DeclareLaunchArgument('publish_tf', default_value='true'),
+
+        robot_state_publisher,
+        controller,
+    ])
+
+===== slam_toolbox_online_async.yaml =====
+/**:
+  ros__parameters:
+    use_sim_time: false
+
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+
+    mode: mapping
+    resolution: 0.05
+
+    minimum_laser_range: 0.20
+    max_laser_range: 12.0
+
+    transform_publish_period: 0.02
+    map_update_interval: 1.0
+    minimum_time_interval: 0.10
+    transform_timeout: 1.0
+    tf_buffer_duration: 30.0
+
+    minimum_travel_distance: 0.03
+    minimum_travel_heading: 0.03
+
+    use_scan_matching: true
+    use_scan_barycenter: true
+    do_loop_closing: true
+
+    scan_buffer_size: 20
+    scan_buffer_maximum_scan_distance: 10.0
+
+    link_match_minimum_response_fine: 0.10
+    link_scan_maximum_distance: 1.5
+
+    loop_search_maximum_distance: 3.0
+    minimum_loop_closure_chain_size: 10
+    loop_match_minimum_chain_size: 10
+    loop_match_minimum_response_fine: 0.45
+    loop_match_maximum_variance_coarse: 3.0
+
+    minimum_angle_penalty: 0.90
+    minimum_distance_penalty: 0.50
+    use_response_expansion: true
+
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+===== URDF FILES =====
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf
+
+===== URDF LASER BASE ODOM =====
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:8:    name="base_link">
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:29:          filename="package://mecanum_bot_description/meshes/base_link.STL" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:43:          filename="package://mecanum_bot_description/meshes/base_link.STL" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:94:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:147:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:200:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:253:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:261:  <link name="laser_link"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:263:  <joint name="base_to_laser" type="fixed">
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:264:    <parent link="base_link"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:265:    <child link="laser_link"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:270:  <!-- Alias frame for rplidar_ros Jazzy default /scan frame_id: laser.
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:271:       laser is exactly coincident with laser_link.
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:272:       Real lidar position is still defined by base_link -> laser_link. -->
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:273:  <link name="laser"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:275:  <joint name="laser_link_to_laser" type="fixed">
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:276:    <parent link="laser_link"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:277:    <child link="laser"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:283:    <parent link="base_link"/>
+
+===== CONTROLLER / ODOM / CMD_VEL SEARCH =====
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/rviz/nav_light.rviz:77:        base_link:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/rviz/nav_light.rviz:85:        odom:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/rviz/nav_light.rviz:102:          odom:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/rviz/nav_light.rviz:103:            base_link:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/rviz/nav_light.rviz:285:        Value: /wheel/odometry
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:11:    serial_port = LaunchConfiguration('serial_port')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:13:    cmd_vel_topic = LaunchConfiguration('cmd_vel_topic')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:14:    publish_tf = LaunchConfiguration('publish_tf')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:38:            'serial_port': serial_port,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:40:            'cmd_vel_topic': cmd_vel_topic,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:42:            # true  = mecanum_bot_controller publish TF odom -> base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:43:            # false = EKF publish TF odom -> base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:44:            'publish_tf': ParameterValue(publish_tf, value_type=bool),
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:52:            'cmd_vel_timeout_sec': 0.40,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:57:        DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:59:        DeclareLaunchArgument('cmd_vel_topic', default_value='/cmd_vel'),
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/base_bringup.launch.py:60:        DeclareLaunchArgument('publish_tf', default_value='true'),
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:10:    serial_port = LaunchConfiguration('serial_port')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:32:    # Nav2 controller -> /cmd_vel_nav
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:33:    # velocity_smoother -> /cmd_vel_smoothed
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:34:    # mecanum_bot_controller listens to /cmd_vel_smoothed
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:40:            'serial_port': serial_port,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:42:            'cmd_vel_topic': '/cmd_vel_smoothed',
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:54:                    'serial_port': lidar_port,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:139:        DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:10:    serial_port = LaunchConfiguration('serial_port')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:35:            'serial_port': serial_port,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:43:    # base_link -> laser_link -> laser
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:52:                    'serial_port': lidar_port,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:93:        DeclareLaunchArgument('serial_port', default_value='/dev/ttyACM0'),
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:9:    base_frame_id: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:10:    odom_frame_id: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:73:    odom_topic: /wheel/odometry
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:160:      global_frame: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:161:      robot_base_frame: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:204:      robot_base_frame: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:246:    robot_base_frame: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:247:    odom_topic: /wheel/odometry
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:271:    global_frame: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:272:    robot_base_frame: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:299:    odom_topic: /wheel/odometry
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:300:    odom_duration: 0.1
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:9:    # EKF publish TF odom -> base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:10:    publish_tf: true
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:13:    odom_frame: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:14:    base_link_frame: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:15:    world_frame: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:23:    # Encoder odometry from mecanum_bot_controller
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:24:    odom0: /wheel/odometry
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:25:    odom0_queue_size: 10
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:26:    odom0_nodelay: false
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:27:    odom0_differential: false
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:28:    odom0_relative: false
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:37:    # Dùng vx/vy từ wheel odometry.
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:38:    # Không dùng yaw pose từ wheel odometry ở giai đoạn đầu.
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/ekf.yaml:39:    odom0_config: [
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:5:    odom_frame: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:7:    base_frame: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_web/mecanum_bot_web/web_node.py:39:        # Lắng nghe đúng topic odometry của bạn
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_web/mecanum_bot_web/web_node.py:40:        self.create_subscription(Odometry, '/wheel/odometry', self.callback, 10)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:8:    name="base_link">
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:29:          filename="package://mecanum_bot_description/meshes/base_link.STL" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:43:          filename="package://mecanum_bot_description/meshes/base_link.STL" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:94:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:147:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:200:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:253:      link="base_link" />
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:264:    <parent link="base_link"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:272:       Real lidar position is still defined by base_link -> laser_link. -->
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_description/urdf/mecanum_robot.urdf:283:    <parent link="base_link"/>
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:45:        self.declare_parameter('serial_port', '/dev/ttyACM0')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:49:        # SLAM / teleop dùng mặc định /cmd_vel
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:50:        # NAV2 dùng /cmd_vel_smoothed qua launch param
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:51:        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:53:        self.declare_parameter('publish_tf', True)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:61:        self.declare_parameter('cmd_vel_timeout_sec', 0.40)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:69:        self.serial_port = self.get_parameter('serial_port').value
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:71:        self.cmd_vel_topic = self.get_parameter('cmd_vel_topic').value
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:73:        self.publish_tf_enabled = bool(self.get_parameter('publish_tf').value)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:81:        self.cmd_vel_timeout_sec = float(self.get_parameter('cmd_vel_timeout_sec').value)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:91:        self.odom_frame = 'odom'
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:92:        self.base_frame = 'base_link'
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:113:        self.get_logger().info(f'Subscribing cmd_vel topic: {self.cmd_vel_topic}')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:132:            self.cmd_vel_topic,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:133:            self.cmd_vel_callback,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:137:        self.odom_pub = self.create_publisher(Odometry, '/wheel/odometry', 20)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:154:                self.serial_port,
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:161:            self.get_logger().info(f'Connected serial: {self.serial_port} @ {self.baudrate}')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:164:            self.get_logger().error(f'Failed to open serial {self.serial_port}: {e}')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:166:    def cmd_vel_callback(self, msg: Twist):
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:177:        if dt > self.cmd_vel_timeout_sec:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:277:        self.publish_odom(vx, vy, wz)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:282:        if self.publish_tf_enabled:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:283:            self.publish_tf()
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:285:    def publish_odom(self, vx: float, vy: float, wz: float):
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:290:        msg.header.frame_id = self.odom_frame
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:302:        self.odom_pub.publish(msg)
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:319:    def publish_tf(self):
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller/mecanum_bot_controller/mecanum_bot_controller.py:323:        t.header.frame_id = self.odom_frame
+
+===== RPLIDAR SEARCH =====
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/rviz/nav_light.rviz:147:        Value: /scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/imu.launch.py:14:            'frame_id': 'imu_link',
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:15:    rplidar_share = get_package_share_directory('rplidar_ros')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/nav.launch.py:51:                    os.path.join(rplidar_share, 'launch', 'rplidar.launch.py')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:14:    rplidar_share = get_package_share_directory('rplidar_ros')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:41:    # This Jazzy rplidar_ros package provides rplidar.launch.py.
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:42:    # Its default scan frame is "laser", so URDF already has:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/launch/slam.launch.py:49:                    os.path.join(rplidar_share, 'launch', 'rplidar.launch.py')
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:9:    base_frame_id: base_link
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:10:    odom_frame_id: odom
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:11:    global_frame_id: map
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:12:    scan_topic: /scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:178:        observation_sources: scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:180:        scan:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:181:          topic: /scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:222:        observation_sources: scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:224:        scan:
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/nav2_params.yaml:225:          topic: /scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:8:    scan_topic: /scan
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:25:    use_scan_matching: true
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:26:    use_scan_barycenter: true
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:29:    scan_buffer_size: 20
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:30:    scan_buffer_maximum_scan_distance: 10.0
+/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup/config/slam_toolbox_online_async.yaml:33:    link_scan_maximum_distance: 1.5

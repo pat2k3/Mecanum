@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: mecanum-bot-imu
+Version: 0.0.1
+Summary: MPU6050 IMU driver for mecanum robot
+Maintainer: rcbk
+Maintainer-email: rcbk@example.com
+License: MIT

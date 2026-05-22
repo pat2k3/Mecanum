@@ -1,0 +1,48 @@
+[0.818s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/rcbk/ws_mecanum_bot/src/mecanum_bot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/rcbk/ws_mecanum_bot/install/mecanum_bot_description
+[3.496s] -- The C compiler identification is GNU 13.3.0
+[4.849s] -- The CXX compiler identification is GNU 13.3.0
+[4.959s] -- Detecting C compiler ABI info
+[5.255s] -- Detecting C compiler ABI info - done
+[5.269s] -- Check for working C compiler: /usr/bin/cc - skipped
+[5.275s] -- Detecting C compile features
+[5.276s] -- Detecting C compile features - done
+[5.326s] -- Detecting CXX compiler ABI info
+[5.558s] -- Detecting CXX compiler ABI info - done
+[5.572s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[5.572s] -- Detecting CXX compile features
+[5.573s] -- Detecting CXX compile features - done
+[5.807s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[6.121s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[6.351s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[6.743s] -- Configuring done (5.3s)
+[6.748s] -- Generating done (0.0s)
+[6.751s] -- Build files have been written to: /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description
+[6.760s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/rcbk/ws_mecanum_bot/src/mecanum_bot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/rcbk/ws_mecanum_bot/install/mecanum_bot_description
+[6.762s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description -- -j4 -l4
+[6.848s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description -- -j4 -l4
+[6.869s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description
+[6.886s] -- Install configuration: ""
+[6.886s] -- Execute custom install script
+[6.891s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/urdf/mecanum_robot.urdf
+[6.915s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/launch/display.launch.py
+[6.940s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/base_link.STL
+[6.959s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_fl_link.STL
+[6.978s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_fr_link.STL
+[6.996s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_rl_link.STL
+[7.017s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_rr_link.STL
+[7.043s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/ament_index/resource_index/package_run_dependencies/mecanum_bot_description
+[7.063s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/ament_index/resource_index/parent_prefix_path/mecanum_bot_description
+[7.128s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/ament_prefix_path.sh
+[7.149s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/ament_prefix_path.dsv
+[7.167s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/path.sh
+[7.190s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/path.dsv
+[7.210s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.bash
+[7.234s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.sh
+[7.253s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.zsh
+[7.272s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.dsv
+[7.295s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/package.dsv
+[7.315s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/ament_index/resource_index/packages/mecanum_bot_description
+[7.339s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/cmake/mecanum_bot_descriptionConfig.cmake
+[7.357s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/cmake/mecanum_bot_descriptionConfig-version.cmake
+[7.376s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/package.xml
+[7.427s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description

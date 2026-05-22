@@ -1,0 +1,9 @@
+[INFO] [launch]: All log files can be found below /home/rcbk/.ros/log/2026-05-08-22-21-20-043771-pi5-3257
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [3272]
+[INFO] [mecanum_bot_controller-2]: process started with pid [3275]
+[robot_state_publisher-1] [WARN] [1778253682.290466550] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1778253682.290684340] [robot_state_publisher]: Robot initialized
+[mecanum_bot_controller-2] [INFO] [1778253683.138856828] [mecanum_bot_controller]: Robot params: r=0.050 m, wheel_base=0.135 m, track_width=0.210 m, cpr=985.5, max_rpm_init=75.0, max_rpm_fast=87.0
+[mecanum_bot_controller-2] [INFO] [1778253683.139742747] [mecanum_bot_controller]: Subscribing cmd_vel topic: /cmd_vel
+[mecanum_bot_controller-2] [INFO] [1778253685.378257120] [mecanum_bot_controller]: Connected serial: /dev/ttyACM0 @ 115200

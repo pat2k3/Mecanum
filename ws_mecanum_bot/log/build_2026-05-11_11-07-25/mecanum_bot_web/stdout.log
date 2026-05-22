@@ -1,0 +1,27 @@
+running develop
+running egg_info
+creating mecanum_bot_web.egg-info
+writing mecanum_bot_web.egg-info/PKG-INFO
+writing dependency_links to mecanum_bot_web.egg-info/dependency_links.txt
+writing entry points to mecanum_bot_web.egg-info/entry_points.txt
+writing requirements to mecanum_bot_web.egg-info/requires.txt
+writing top-level names to mecanum_bot_web.egg-info/top_level.txt
+writing manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+reading manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+writing manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages/mecanum-bot-web.egg-link (link to .)
+Installing web_server script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/mecanum_bot_web
+
+Installed /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web
+running symlink_data
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index/resource_index
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index/resource_index/packages
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/resource/mecanum_bot_web -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index/resource_index/packages
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/templates
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/mecanum_bot_web/templates/index.html -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/templates
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/static
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/mecanum_bot_web/static/logo.png -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/static
+symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/mecanum_bot_web/static/car.png -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/static

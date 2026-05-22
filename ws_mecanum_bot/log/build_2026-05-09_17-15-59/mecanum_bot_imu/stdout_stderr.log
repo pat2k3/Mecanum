@@ -1,0 +1,32 @@
+running develop
+Removing /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum-bot-imu.egg-link (link to .)
+running egg_info
+writing ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/PKG-INFO
+writing dependency_links to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/dependency_links.txt
+writing entry points to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/entry_points.txt
+writing requirements to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/requires.txt
+writing top-level names to ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/top_level.txt
+reading manifest file '../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/SOURCES.txt'
+writing manifest file '../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build
+creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib
+creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu
+copying mecanum_bot_imu/mpu6050_node.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu
+copying mecanum_bot_imu/__init__.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu
+running install
+running install_lib
+creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu
+copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu/mpu6050_node.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu
+copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/build/lib/mecanum_bot_imu/__init__.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu
+byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu/mpu6050_node.py to mpu6050_node.cpython-312.pyc
+byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu/__init__.py to __init__.cpython-312.pyc
+running install_data
+copying resource/mecanum_bot_imu -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/share/ament_index/resource_index/packages
+copying package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/share/mecanum_bot_imu
+running install_egg_info
+Copying ../../build/mecanum_bot_imu/mecanum_bot_imu.egg-info to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages/mecanum_bot_imu-0.0.1-py3.12.egg-info
+running install_scripts
+Installing mpu6050_node script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/mecanum_bot_imu
+writing list of installed files to '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu/install.log'

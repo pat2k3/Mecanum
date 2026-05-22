@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: mecanum-bot-bringup
+Version: 0.0.0
+Summary: Mecanum bot bringup
+Maintainer: rcbk
+Maintainer-email: rcbk@localhost
+License: Apache-2.0

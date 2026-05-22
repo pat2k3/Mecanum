@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="Assem1_MAIN_MAIN.SLDASM">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0029524 -0.00082864 0.019056"
+        rpy="0 0 0" />
+      <mass
+        value="0.6344" />
+      <inertia
+        ixx="0.00089249"
+        ixy="3.513E-07"
+        ixz="-5.0131E-07"
+        iyy="0.0012496"
+        iyz="1.9465E-07"
+        izz="0.0021187" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.98431 1 0.96863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="wheel_fl_link">
+    <inertial>
+      <origin
+        xyz="0.0032757 -0.001761 0.026379"
+        rpy="0 0 0" />
+      <mass
+        value="0.26661" />
+      <inertia
+        ixx="8.0546E-05"
+        ixy="-2.2602E-16"
+        ixz="-3.6623E-14"
+        iyy="8.057E-05"
+        iyz="-5.5125E-07"
+        izz="9.3172E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_fl_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_fl_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_fl_joint"
+    type="continuous">
+    <origin
+      xyz="0.0722088118676865 0.0864927194859753 -0.010157632263886"
+      rpy="-1.61442955809473 -0.0264386679685926 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_fl_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="wheel_fr_link">
+    <inertial>
+      <origin
+        xyz="-0.0033994 0.00061719 0.021389"
+        rpy="0 0 0" />
+      <mass
+        value="0.26661" />
+      <inertia
+        ixx="8.0546E-05"
+        ixy="-4.5261E-10"
+        ixz="-5.7514E-09"
+        iyy="8.0624E-05"
+        iyz="9.8936E-07"
+        izz="9.3118E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_fr_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_fr_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_fr_joint"
+    type="continuous">
+    <origin
+      xyz="0.0720634940888721 -0.0905394401115115 -0.00897142083072091"
+      rpy="-1.55336109886863 0.0264386652080676 3.14113557354837" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_fr_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="wheel_rl_link">
+    <inertial>
+      <origin
+        xyz="1.6112E-10 2.6139E-10 0.025064"
+        rpy="0 0 0" />
+      <mass
+        value="0.26661" />
+      <inertia
+        ixx="8.0546E-05"
+        ixy="-1.8238E-15"
+        ixz="3.6569E-14"
+        iyy="8.0546E-05"
+        iyz="1.0929E-14"
+        izz="9.3196E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_rl_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_rl_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_rl_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0824301878269465 0.0878595369140709 -0.013638110891521"
+      rpy="1.57079632679489 0.0264386679685926 3.14159265358978" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_rl_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="wheel_rr_link">
+    <inertial>
+      <origin
+        xyz="-1.5762E-10 -2.6116E-10 0.025064"
+        rpy="0 0 0" />
+      <mass
+        value="0.26661" />
+      <inertia
+        ixx="8.0546E-05"
+        ixy="-1.7487E-15"
+        ixz="-3.6494E-14"
+        iyy="8.0546E-05"
+        iyz="-9.8447E-15"
+        izz="9.3196E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_rr_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://mecanum_bot_description/meshes/wheel_rr_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_rr_joint"
+    type="continuous">
+    <origin
+      xyz="-0.0755606660323157 -0.0869205648681196 -0.0115886714815029"
+      rpy="1.63188285061471 -0.0264386679685926 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_rr_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+
+  <!-- RPLidar A1 frame measured from SolidWorks -->
+  <link name="laser_link"/>
+
+  <joint name="base_to_laser" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <origin xyz="0.0078 0.10209 0.00104" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Alias frame for rplidar_ros Jazzy default /scan frame_id: laser.
+       laser is exactly coincident with laser_link.
+       Real lidar position is still defined by base_link -> laser_link. -->
+  <link name="laser"/>
+
+  <joint name="laser_link_to_laser" type="fixed">
+    <parent link="laser_link"/>
+    <child link="laser"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="imu_link"/>
+
+  <joint name="base_to_imu" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.000 0.059 0.002" rpy="0 0 0"/>
+  </joint>
+</robot>

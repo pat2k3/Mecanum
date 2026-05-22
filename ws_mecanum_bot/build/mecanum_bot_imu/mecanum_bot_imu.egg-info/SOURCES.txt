@@ -1,0 +1,13 @@
+package.xml
+setup.cfg
+setup.py
+mecanum_bot_imu/__init__.py
+mecanum_bot_imu/mpu6050_node.py
+mecanum_bot_imu.egg-info/PKG-INFO
+mecanum_bot_imu.egg-info/SOURCES.txt
+mecanum_bot_imu.egg-info/dependency_links.txt
+mecanum_bot_imu.egg-info/entry_points.txt
+mecanum_bot_imu.egg-info/requires.txt
+mecanum_bot_imu.egg-info/top_level.txt
+mecanum_bot_imu.egg-info/zip-safe
+resource/mecanum_bot_imu

@@ -1,0 +1,2 @@
+[console_scripts]
+mpu6050_node = mecanum_bot_imu.mpu6050_node:main

@@ -1,0 +1,40 @@
+[4.100s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build
+[4.682s] running develop
+[5.005s] Removing /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages/mecanum-bot-bringup.egg-link (link to .)
+[5.198s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build
+[5.201s] Invoking command in '/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/mecanum_bot_bringup build --build-base /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build install --record /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/install.log --single-version-externally-managed install_data --force
+[5.690s] running egg_info
+[5.723s] writing ../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info/PKG-INFO
+[5.724s] writing dependency_links to ../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info/dependency_links.txt
+[5.726s] writing requirements to ../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info/requires.txt
+[5.727s] writing top-level names to ../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info/top_level.txt
+[5.805s] reading manifest file '../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info/SOURCES.txt'
+[5.806s] writing manifest file '../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info/SOURCES.txt'
+[5.806s] running build
+[5.806s] running build_py
+[5.806s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build
+[5.807s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build/lib
+[5.807s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build/lib/mecanum_bot_bringup
+[5.807s] copying mecanum_bot_bringup/__init__.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build/lib/mecanum_bot_bringup
+[5.807s] running install
+[5.823s] running install_lib
+[5.860s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages/mecanum_bot_bringup
+[5.863s] copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build/lib/mecanum_bot_bringup/__init__.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages/mecanum_bot_bringup
+[5.863s] byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages/mecanum_bot_bringup/__init__.py to __init__.cpython-312.pyc
+[5.863s] running install_data
+[5.863s] copying resource/mecanum_bot_bringup -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/ament_index/resource_index/packages
+[5.863s] copying package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup
+[5.863s] copying launch/base_bringup.launch.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/launch
+[5.863s] copying launch/imu.launch.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/launch
+[5.864s] copying launch/nav.launch.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/launch
+[5.864s] copying launch/slam.launch.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/launch
+[5.864s] copying launch/ekf.launch.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/launch
+[5.864s] copying config/nav2_params.yaml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/config
+[5.864s] copying config/ekf.yaml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/config
+[5.864s] copying config/slam_toolbox_online_async.yaml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/config
+[5.864s] copying rviz/nav_light.rviz -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/share/mecanum_bot_bringup/rviz
+[5.864s] running install_egg_info
+[5.899s] Copying ../../build/mecanum_bot_bringup/mecanum_bot_bringup.egg-info to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages/mecanum_bot_bringup-0.0.0-py3.12.egg-info
+[5.900s] running install_scripts
+[6.127s] writing list of installed files to '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/install.log'
+[6.276s] Invoked command in '/home/rcbk/ws_mecanum_bot/src/mecanum_bot_bringup' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/mecanum_bot_bringup build --build-base /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build install --record /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/install.log --single-version-externally-managed install_data --force

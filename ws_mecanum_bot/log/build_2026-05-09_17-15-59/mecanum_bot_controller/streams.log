@@ -1,0 +1,39 @@
+[4.068s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build
+[4.649s] running develop
+[5.017s] Removing /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum-bot-controller.egg-link (link to .)
+[5.194s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build
+[5.196s] Invoking command in '/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/mecanum_bot_controller build --build-base /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build install --record /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/install.log --single-version-externally-managed install_data --force
+[5.704s] running egg_info
+[5.782s] writing ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/PKG-INFO
+[5.783s] writing dependency_links to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/dependency_links.txt
+[5.784s] writing entry points to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/entry_points.txt
+[5.785s] writing requirements to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/requires.txt
+[5.786s] writing top-level names to ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/top_level.txt
+[5.864s] reading manifest file '../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/SOURCES.txt'
+[5.865s] writing manifest file '../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info/SOURCES.txt'
+[5.865s] running build
+[5.866s] running build_py
+[5.866s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build
+[5.866s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib
+[5.866s] creating /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+[5.867s] copying mecanum_bot_controller/mecanum_bot_controller.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+[5.867s] copying mecanum_bot_controller/robot.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+[5.867s] copying mecanum_bot_controller/__init__.py -> /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller
+[5.868s] running install
+[5.877s] running install_lib
+[5.921s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+[5.924s] copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller/mecanum_bot_controller.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+[5.924s] copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller/robot.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+[5.925s] copying /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build/lib/mecanum_bot_controller/__init__.py -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller
+[5.925s] byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller/mecanum_bot_controller.py to mecanum_bot_controller.cpython-312.pyc
+[5.929s] byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller/robot.py to robot.cpython-312.pyc
+[5.929s] byte-compiling /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller/__init__.py to __init__.cpython-312.pyc
+[5.930s] running install_data
+[5.932s] copying resource/mecanum_bot_controller -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/ament_index/resource_index/packages
+[5.932s] copying package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/share/mecanum_bot_controller
+[5.932s] running install_egg_info
+[5.962s] Copying ../../build/mecanum_bot_controller/mecanum_bot_controller.egg-info to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages/mecanum_bot_controller-0.0.0-py3.12.egg-info
+[5.964s] running install_scripts
+[6.284s] Installing mecanum_bot_controller script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/mecanum_bot_controller
+[6.286s] writing list of installed files to '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/install.log'
+[6.385s] Invoked command in '/home/rcbk/ws_mecanum_bot/src/mecanum_bot_controller' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/mecanum_bot_controller build --build-base /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/build install --record /home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller/install.log --single-version-externally-managed install_data --force

@@ -1,0 +1,14 @@
+digraph G {
+"base_link" -> "wheel_fl_link"[label=" Broadcaster: default_authority\nAverage rate: 14.868\nBuffer length: 5.044\nMost recent transform: 1778239688.473066\nOldest transform: 1778239683.428661\n"];
+"odom" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 30.159\nBuffer length: 5.04\nMost recent transform: 1778239688.44358\nOldest transform: 1778239683.403684\n"];
+"base_link" -> "wheel_fr_link"[label=" Broadcaster: default_authority\nAverage rate: 14.868\nBuffer length: 5.044\nMost recent transform: 1778239688.473066\nOldest transform: 1778239683.428661\n"];
+"base_link" -> "wheel_rl_link"[label=" Broadcaster: default_authority\nAverage rate: 14.868\nBuffer length: 5.044\nMost recent transform: 1778239688.473066\nOldest transform: 1778239683.428661\n"];
+"base_link" -> "wheel_rr_link"[label=" Broadcaster: default_authority\nAverage rate: 14.868\nBuffer length: 5.044\nMost recent transform: 1778239688.473066\nOldest transform: 1778239683.428661\n"];
+"base_link" -> "imu_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "laser_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"laser_link" -> "laser"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1778239688.5037735"[ shape=plaintext ] ;
+}->"odom";
+}

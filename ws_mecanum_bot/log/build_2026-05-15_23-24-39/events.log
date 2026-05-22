@@ -1,0 +1,70 @@
+[0.000000] (-) TimerEvent: {}
+[0.000396] (-) JobUnselected: {'identifier': 'mecanum_bot_controller'}
+[0.000440] (-) JobUnselected: {'identifier': 'mecanum_bot_description'}
+[0.000463] (-) JobUnselected: {'identifier': 'mecanum_bot_imu'}
+[0.000483] (-) JobUnselected: {'identifier': 'mecanum_bot_web'}
+[0.000511] (mecanum_bot_bringup) JobQueued: {'identifier': 'mecanum_bot_bringup', 'dependencies': OrderedDict()}
+[0.000832] (mecanum_bot_bringup) JobStarted: {'identifier': 'mecanum_bot_bringup'}
+[0.099659] (-) TimerEvent: {}
+[0.200002] (-) TimerEvent: {}
+[0.300307] (-) TimerEvent: {}
+[0.400609] (-) TimerEvent: {}
+[0.500900] (-) TimerEvent: {}
+[0.601193] (-) TimerEvent: {}
+[0.701493] (-) TimerEvent: {}
+[0.801789] (-) TimerEvent: {}
+[0.902095] (-) TimerEvent: {}
+[1.002408] (-) TimerEvent: {}
+[1.102727] (-) TimerEvent: {}
+[1.203058] (-) TimerEvent: {}
+[1.303393] (-) TimerEvent: {}
+[1.403716] (-) TimerEvent: {}
+[1.504036] (-) TimerEvent: {}
+[1.604340] (-) TimerEvent: {}
+[1.704648] (-) TimerEvent: {}
+[1.804990] (-) TimerEvent: {}
+[1.905331] (-) TimerEvent: {}
+[2.005682] (-) TimerEvent: {}
+[2.106039] (-) TimerEvent: {}
+[2.206364] (-) TimerEvent: {}
+[2.306695] (-) TimerEvent: {}
+[2.407026] (-) TimerEvent: {}
+[2.507341] (-) TimerEvent: {}
+[2.607633] (-) TimerEvent: {}
+[2.707934] (-) TimerEvent: {}
+[2.808231] (-) TimerEvent: {}
+[2.908516] (-) TimerEvent: {}
+[3.008796] (-) TimerEvent: {}
+[3.109098] (-) TimerEvent: {}
+[3.209439] (-) TimerEvent: {}
+[3.309787] (-) TimerEvent: {}
+[3.388890] (mecanum_bot_bringup) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/build', '--no-deps', 'symlink_data'], 'cwd': '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup', 'env': {'LESSOPEN': '| /usr/bin/lesspipe %s', 'USER': 'rcbk', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'SSH_AGENT_PID': '2075', 'XDG_SESSION_TYPE': 'x11', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/aarch64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/rcbk', 'OLDPWD': '/home/rcbk/ws_mecanum_bot', 'ROS_PYTHON_VERSION': '3', 'GTK_MODULES': 'gail:atk-bridge', 'SYSTEMD_EXEC_PID': '2390', 'XRDP_PULSE_SOURCE_SOCKET': 'xrdp_chansrv_audio_in_socket_10', 'XRDP_PULSE_SINK_SOCKET': 'xrdp_chansrv_audio_out_socket_10', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'GNOME_KEYRING_CONTROL': '/run/user/1000/keyring', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'PULSE_SCRIPT': '/etc/xrdp/pulse/default.pa', 'IM_CONFIG_PHASE': '1', 'COLCON_PREFIX_PATH': '/home/rcbk/ws_mecanum_bot/install', 'ROS_DISTRO': 'jazzy', 'GTK_IM_MODULE': 'ibus', 'LOGNAME': 'rcbk', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.SettingsDaemon.MediaKeys.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'PATH': '/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'SESSION_MANAGER': 'local/pi5:@/tmp/.ICE-unix/2238,unix/pi5:/tmp/.ICE-unix/2238', 'XDG_MENU_PREFIX': 'gnome-', 'XRDP_SOCKET_PATH': '/run/xrdp/sockdir', 'GNOME_TERMINAL_SCREEN': '/org/gnome/Terminal/screen/c2c26e35_d4ce_4831_875f_f288dd08f8ce', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':10.0', 'LANG': 'en_US.UTF-8', 'XDG_CURRENT_DESKTOP': 'GNOME', 'XMODIFIERS': '@im=ibus', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'GNOME_TERMINAL_SERVICE': ':1.91', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_description:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup:/opt/ros/jazzy', 'UID': '1000', 'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'XRDP_SESSION': '1', 'GPG_AGENT_INFO': '/run/user/1000/gnupg/S.gpg-agent:0:1', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup', 'LC_ALL': 'en_US.UTF-8', 'CLUTTER_IM_MODULE': 'ibus', 'XDG_DATA_DIRS': '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages:/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages:/home/rcbk/ws_mecanum_bot/build/mecanum_bot_imu:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_imu/lib/python3.12/site-packages:/home/rcbk/ws_mecanum_bot/build/mecanum_bot_controller:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_controller/lib/python3.12/site-packages:/home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/home/rcbk/ws_mecanum_bot/install/mecanum_bot_description:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[3.409879] (-) TimerEvent: {}
+[3.510230] (-) TimerEvent: {}
+[3.610544] (-) TimerEvent: {}
+[3.710831] (-) TimerEvent: {}
+[3.811127] (-) TimerEvent: {}
+[3.910282] (mecanum_bot_bringup) StdoutLine: {'line': b'running develop\n'}
+[3.911193] (-) TimerEvent: {}
+[4.011419] (-) TimerEvent: {}
+[4.111703] (-) TimerEvent: {}
+[4.211990] (-) TimerEvent: {}
+[4.237364] (mecanum_bot_bringup) StdoutLine: {'line': b'running egg_info\n'}
+[4.265685] (mecanum_bot_bringup) StdoutLine: {'line': b'writing mecanum_bot_bringup.egg-info/PKG-INFO\n'}
+[4.266133] (mecanum_bot_bringup) StdoutLine: {'line': b'writing dependency_links to mecanum_bot_bringup.egg-info/dependency_links.txt\n'}
+[4.268464] (mecanum_bot_bringup) StdoutLine: {'line': b'writing requirements to mecanum_bot_bringup.egg-info/requires.txt\n'}
+[4.269137] (mecanum_bot_bringup) StdoutLine: {'line': b'writing top-level names to mecanum_bot_bringup.egg-info/top_level.txt\n'}
+[4.312066] (-) TimerEvent: {}
+[4.335386] (mecanum_bot_bringup) StdoutLine: {'line': b"reading manifest file 'mecanum_bot_bringup.egg-info/SOURCES.txt'\n"}
+[4.385610] (mecanum_bot_bringup) StdoutLine: {'line': b"writing manifest file 'mecanum_bot_bringup.egg-info/SOURCES.txt'\n"}
+[4.412145] (-) TimerEvent: {}
+[4.423210] (mecanum_bot_bringup) StdoutLine: {'line': b'running build_ext\n'}
+[4.427514] (mecanum_bot_bringup) StdoutLine: {'line': b'Creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_bringup/lib/python3.12/site-packages/mecanum-bot-bringup.egg-link (link to .)\n'}
+[4.428448] (mecanum_bot_bringup) StdoutLine: {'line': b'\n'}
+[4.428574] (mecanum_bot_bringup) StdoutLine: {'line': b'Installed /home/rcbk/ws_mecanum_bot/build/mecanum_bot_bringup\n'}
+[4.428697] (mecanum_bot_bringup) StdoutLine: {'line': b'running symlink_data\n'}
+[4.512286] (-) TimerEvent: {}
+[4.538987] (mecanum_bot_bringup) CommandEnded: {'returncode': 0}
+[4.612413] (-) TimerEvent: {}
+[4.646153] (mecanum_bot_bringup) JobEnded: {'identifier': 'mecanum_bot_bringup', 'rc': 0}
+[4.647168] (-) EventReactorShutdown: {}

@@ -1,0 +1,29 @@
+[3.508s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/build --no-deps symlink_data
+[4.023s] running develop
+[4.332s] running egg_info
+[4.332s] creating mecanum_bot_web.egg-info
+[4.360s] writing mecanum_bot_web.egg-info/PKG-INFO
+[4.360s] writing dependency_links to mecanum_bot_web.egg-info/dependency_links.txt
+[4.360s] writing entry points to mecanum_bot_web.egg-info/entry_points.txt
+[4.360s] writing requirements to mecanum_bot_web.egg-info/requires.txt
+[4.361s] writing top-level names to mecanum_bot_web.egg-info/top_level.txt
+[4.361s] writing manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+[4.423s] reading manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+[4.424s] writing manifest file 'mecanum_bot_web.egg-info/SOURCES.txt'
+[4.453s] running build_ext
+[4.454s] Creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages/mecanum-bot-web.egg-link (link to .)
+[4.455s] Installing web_server script to /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/mecanum_bot_web
+[4.456s] 
+[4.456s] Installed /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web
+[4.456s] running symlink_data
+[4.456s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index
+[4.456s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index/resource_index
+[4.456s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index/resource_index/packages
+[4.456s] symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/resource/mecanum_bot_web -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/ament_index/resource_index/packages
+[4.457s] symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/package.xml -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web
+[4.457s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/templates
+[4.457s] symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/mecanum_bot_web/templates/index.html -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/templates
+[4.457s] creating /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/static
+[4.457s] symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/mecanum_bot_web/static/logo.png -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/static
+[4.457s] symbolically linking /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/mecanum_bot_web/static/car.png -> /home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/share/mecanum_bot_web/static
+[4.565s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/rcbk/ws_mecanum_bot/install/mecanum_bot_web/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/rcbk/ws_mecanum_bot/build/mecanum_bot_web/build --no-deps symlink_data

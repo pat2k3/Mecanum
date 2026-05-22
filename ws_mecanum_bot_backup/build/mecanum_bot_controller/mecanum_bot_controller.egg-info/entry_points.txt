@@ -1,0 +1,2 @@
+[console_scripts]
+mecanum_bot_controller = mecanum_bot_controller.mecanum_bot_controller:main

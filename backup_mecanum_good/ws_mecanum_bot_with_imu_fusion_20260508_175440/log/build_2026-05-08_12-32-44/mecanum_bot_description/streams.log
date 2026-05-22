@@ -1,0 +1,48 @@
+[0.765s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/rcbk/ws_mecanum_bot/src/mecanum_bot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/rcbk/ws_mecanum_bot/install/mecanum_bot_description
+[2.025s] -- The C compiler identification is GNU 13.3.0
+[2.708s] -- The CXX compiler identification is GNU 13.3.0
+[2.774s] -- Detecting C compiler ABI info
+[3.617s] -- Detecting C compiler ABI info - done
+[3.631s] -- Check for working C compiler: /usr/bin/cc - skipped
+[3.633s] -- Detecting C compile features
+[3.634s] -- Detecting C compile features - done
+[3.655s] -- Detecting CXX compiler ABI info
+[3.911s] -- Detecting CXX compiler ABI info - done
+[3.928s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[3.928s] -- Detecting CXX compile features
+[3.929s] -- Detecting CXX compile features - done
+[3.991s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[4.388s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[4.649s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[5.464s] -- Configuring done (4.4s)
+[5.466s] -- Generating done (0.0s)
+[5.469s] -- Build files have been written to: /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description
+[5.480s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/rcbk/ws_mecanum_bot/src/mecanum_bot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/rcbk/ws_mecanum_bot/install/mecanum_bot_description
+[5.482s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description -- -j4 -l4
+[5.586s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description -- -j4 -l4
+[5.623s] Invoking command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description
+[5.644s] -- Install configuration: ""
+[5.645s] -- Execute custom install script
+[5.646s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/urdf/mecanum_robot.urdf
+[5.672s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/launch/display.launch.py
+[5.699s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/base_link.STL
+[5.726s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_fl_link.STL
+[5.751s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_fr_link.STL
+[5.772s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_rl_link.STL
+[5.799s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/meshes/wheel_rr_link.STL
+[5.826s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/ament_index/resource_index/package_run_dependencies/mecanum_bot_description
+[5.848s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/ament_index/resource_index/parent_prefix_path/mecanum_bot_description
+[5.873s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/ament_prefix_path.sh
+[5.905s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/ament_prefix_path.dsv
+[5.934s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/path.sh
+[5.958s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/environment/path.dsv
+[5.978s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.bash
+[6.013s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.sh
+[6.042s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.zsh
+[6.072s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/local_setup.dsv
+[6.094s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/package.dsv
+[6.121s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/ament_index/resource_index/packages/mecanum_bot_description
+[6.146s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/cmake/mecanum_bot_descriptionConfig.cmake
+[6.175s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/cmake/mecanum_bot_descriptionConfig-version.cmake
+[6.198s] -- Symlinking: /home/rcbk/ws_mecanum_bot/install/mecanum_bot_description/share/mecanum_bot_description/package.xml
+[6.231s] Invoked command in '/home/rcbk/ws_mecanum_bot/build/mecanum_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rcbk/ws_mecanum_bot/build/mecanum_bot_description

@@ -1,0 +1,152 @@
+
+********************* hinh vuong**************************
+1// xoa truoc khi test laij
+
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+rm -rf ~/ws_mecanum_bot/imu_tests/bag_no_imu_square
+rm -rf ~/ws_mecanum_bot/imu_tests/bag_with_imu_square
+rm -rf ~/ws_mecanum_bot/imu_tests/results/square_test
+
+2// chayj test khong imu
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+~/ws_mecanum_bot/imu_tests/run_no_imu_test.sh square
+
+3//chay tesst co imu
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+~/ws_mecanum_bot/imu_tests/run_with_imu_test.sh square
+
+4// chayj phan tich data
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+python3 ~/ws_mecanum_bot/imu_tests/analyze_imu_ab.py \
+  --bag-a ~/ws_mecanum_bot/imu_tests/bag_no_imu_square \
+  --bag-b ~/ws_mecanum_bot/imu_tests/bag_with_imu_square \
+  --topic-a /wheel/odometry \
+  --topic-b /odometry/filtered \
+  --label-a "No IMU - Square" \
+  --label-b "With IMU EKF - Square" \
+  --expected-yaw-change-deg 360 \
+  --out-dir ~/ws_mecanum_bot/imu_tests/results/square_test
+  
+***/// neu quay phai thi doi "--expected-yaw-change-deg -360"////
+5//show ket qua
+
+eog ~/ws_mecanum_bot/imu_tests/results/square_test/trajectory_xy_comparison.png
+eog ~/ws_mecanum_bot/imu_tests/results/square_test/yaw_vs_time_comparison.png
+eog ~/ws_mecanum_bot/imu_tests/results/square_test/metrics_bar_comparison.png
+
+
+
+*******************duong thang***********************
+
+1// xoa truoc khi test laij
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+rm -rf ~/ws_mecanum_bot/imu_tests/bag_no_imu_straight
+rm -rf ~/ws_mecanum_bot/imu_tests/bag_with_imu_straight
+rm -rf ~/ws_mecanum_bot/imu_tests/results/straight_test
+
+2// chayj test khong imu
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+~/ws_mecanum_bot/imu_tests/run_no_imu_test.sh straight
+
+3//chay tesst co imu
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+~/ws_mecanum_bot/imu_tests/run_with_imu_test.sh straight
+
+4// chayj phan tich data
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+python3 ~/ws_mecanum_bot/imu_tests/analyze_imu_ab.py \
+  --bag-a ~/ws_mecanum_bot/imu_tests/bag_no_imu_straight \
+  --bag-b ~/ws_mecanum_bot/imu_tests/bag_with_imu_straight \
+  --topic-a /wheel/odometry \
+  --topic-b /odometry/filtered \
+  --label-a "No IMU - Straight" \
+  --label-b "With IMU EKF - Straight" \
+  --expected-yaw-change-deg 0 \
+  --out-dir ~/ws_mecanum_bot/imu_tests/results/straight_test
+
+5//show ket qua
+
+eog ~/ws_mecanum_bot/imu_tests/results/straight_test/trajectory_xy_comparison.png
+eog ~/ws_mecanum_bot/imu_tests/results/straight_test/yaw_vs_time_comparison.png
+eog ~/ws_mecanum_bot/imu_tests/results/straight_test/metrics_bar_comparison.png
+
+
+
+////////// check TF imu fusion///////////////
+
+ter 1: Terminal 1 — base tắt TF controller
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 launch mecanum_bot_bringup base_bringup.launch.py \
+  serial_port:=/dev/ttyACM0 \
+  cmd_vel_topic:=/cmd_vel \
+  publish_tf:=false
+  
+Terminal 2 — IMU
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 launch mecanum_bot_bringup imu.launch.py
+
+Terminal 3 — EKF
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 launch mecanum_bot_bringup ekf.launch.py
+
+
+
+ter 4 : cay tf tree
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 run tf2_tools view_frames
+
+ter 5 : 
+
+xdg-open "$(ls -t ~/ws_mecanum_bot/frames_*.pdf | head -n 1)"
+
+
+
+
+

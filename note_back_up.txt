@@ -1,0 +1,118 @@
+check encoder trong quá trình quét map
+
+1) Xem odometry từ encoder đang publish
+
+cd ~/ws_mecanum_bot
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 topic echo /wheel/odometry
+
+2) Xem tần số odom có đều không
+
+cd ~/ws_mecanum_bot
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 topic hz /wheel/odometry
+
+
+/// chạy slam quét map ///
+1, check giao tiếp phần cứng
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ls -l /dev/ttyACM* /dev/ttyUSB* 2>/dev/null
+
+2, SLAM chính
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 launch mecanum_bot_bringup slam.launch.py \
+  serial_port:=/dev/ttyACM0 \
+  lidar_port:=/dev/ttyUSB0
+
+3, điều kiển bang KEY
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
+4, lưu map sau khi quet
+mkdir -p ~/ws_mecanum_bot/maps
+
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 run nav2_map_server map_saver_cli \
+  -f ~/ws_mecanum_bot/maps/lab_map \
+  --ros-args \
+  -p save_map_timeout:=10.0 \
+  -p map_subscribe_transient_local:=true
+  
+5, check data
+
+
+ls -l ~/ws_mecanum_bot/maps
+
+
+
+colcon build --symlink-install --packages-select mecanum_bot_bringup
+
+/////// NAVV?????
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 launch mecanum_bot_bringup nav.launch.py \
+  map:=/home/rcbk/ws_mecanum_bot/maps/lab_map.yaml \
+  serial_port:=/dev/ttyACM0 \
+  lidar_port:=/dev/ttyUSB0
+  
+  
+  ///// active bang tay///
+  
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 lifecycle set /map_server activate
+ros2 lifecycle set /amcl activate
+ros2 lifecycle set /planner_server activate
+ros2 lifecycle set /controller_server activate
+ros2 lifecycle set /bt_navigator activate
+ros2 lifecycle set /velocity_smoother activate
+ros2 lifecycle set /behavior_server activate
+ros2 lifecycle set /waypoint_follower activate
+  
+/////activate concliision bang tay ////
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 lifecycle set /collision_monitor activate
+
+
+/// chekc
+ros2 daemon stop
+ros2 daemon start
+
+ros2 lifecycle get /collision_monitor
+ros2 lifecycle list /collision_monitor
+
+// check i2c imu
+//tesst EKF tat TF tu controler
+cd ~/ws_mecanum_bot
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+ros2 launch mecanum_bot_bringup base_bringup.launch.py \
+  serial_port:=/dev/ttyACM0 \
+  cmd_vel_topic:=/cmd_vel \
+  publish_tf:=false
+  

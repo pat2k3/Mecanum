@@ -1,0 +1,10 @@
+metric,No IMU - Square,With IMU EKF - Square
+name,No IMU - Square,With IMU EKF - Square
+duration_s,49.501094818115234,53.33335995674133
+samples,2281,1601
+final_position_error_m,0.20915724245215106,0.500617148436953
+yaw_change_deg,-594.6661372510097,-362.587291143363
+expected_yaw_change_deg,360.0,360.0
+yaw_error_deg,954.6661372510097,722.587291143363
+path_length_m,3.1945662995364184,6.631954918796092
+yaw_rate_std_deg_s,2016.2760251918648,22.044008653404983

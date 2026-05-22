@@ -1,0 +1,6 @@
+[INFO] [launch]: All log files can be found below /home/rcbk/.ros/log/2026-05-08-17-36-20-830115-pi5-3471
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mpu6050_node-1]: process started with pid [3479]
+[mpu6050_node-1] [INFO] [1778236581.800741457] [mpu6050_node]: Calibrating gyro with 300 samples. Keep robot still...
+[mpu6050_node-1] [INFO] [1778236584.854807957] [mpu6050_node]: Gyro bias rad/s: x=-0.006013, y=0.035002, z=-0.009069
+[mpu6050_node-1] [INFO] [1778236584.962932051] [mpu6050_node]: MPU6050 started: bus=1, address=0x68, frame_id=imu_link, rate=50.0 Hz
